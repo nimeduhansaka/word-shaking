@@ -1,0 +1,40 @@
+
+<svg viewBox="0 0 800 160" width="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Animated gradient -->
+    <linearGradient id="gradMove" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"  stop-color="#06b6d4">
+        <animate attributeName="offset" values="0;1;0" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#f43f5e">
+        <animate attributeName="offset" values="0.5;1.5;0.5" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#a855f7">
+        <animate attributeName="offset" values="1;2;1" dur="6s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <!-- Glow effect -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background (optional transparent) -->
+  <rect width="100%" height="100%" fill="transparent" />
+
+  <!-- Text with gradient fill -->
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+        font-family="Poppins, Arial, sans-serif"
+        font-size="70" font-weight="700"
+        fill="url(#gradMove)" filter="url(#glow)">
+    Creative Developer
+    <animateTransform attributeName="transform" attributeType="XML"
+                      type="translate" values="0,0; 1,-2; -1,2; 0,0"
+                      dur="1.5s" repeatCount="indefinite" />
+  </text>
+</svg>
